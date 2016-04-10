@@ -1,33 +1,32 @@
-
-### clone the project and build with stack
+## Clone the project and build with stack
 
 ```bash
 $ git clone https://github.com/CNMDR3G/hathverse.git
 $ cd hathverse && stack init && stack build
 ```
 
-### initilize the database and run
+## Initilize the database and run
 
 ```bash
 $ initdb --locale en_US.UTF-8 -E UTF8 -D '/usr/local/var/postgres'  # can be other directory
 $ createuser -s -e -d hathverse
 $ createdb hathverse -U hathverse
 $ postgres -D /usr/local/var/postgres &  # or systemd
-# you can run sql cmd with:
-$ psql hathverse -U hathverse
+# add some data:
+$ cat init.sql | psql hathverse -U hathverse
 # in hathverse's directory:
 $ stack exec hathverse
 ```
 
-### (Optional) setup docker image
+## Setup docker image
 
 ```bash
 # on mac:
 $ docker-machine start
 # or on linux with systemd:
 $ sudo systemctl start docker
-# download the docker image (~4G, see details in `Dockfile`):
-$ docker pull scturtle/hathverse
+# build the docker image (need to download ~300MB and take a while):
+$ docker build -t scturtle/hathverse:alipine .
 # test with cmd:
-$ docker run -it --rm scturtle/hathverse /bin/bash
+$ docker run -it --rm scturtle/hathverse:alipine
 ```
